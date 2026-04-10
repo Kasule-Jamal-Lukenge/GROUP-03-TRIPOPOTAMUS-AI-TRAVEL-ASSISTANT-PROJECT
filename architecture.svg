@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0D1B2A"/>
+      <stop offset="60%"  stop-color="#1B3A5C"/>
+      <stop offset="100%" stop-color="#0F4C81"/>
+    </linearGradient>
+    <linearGradient id="uiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"  stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="agentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"  stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#FF8C42"/>
+    </linearGradient>
+    <linearGradient id="serviceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"  stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#00000018"/>
+    </filter>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="1180" fill="#EEF2F7" rx="0"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- HEADER BANNER -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <rect x="30" y="20" width="840" height="90" rx="16" fill="url(#headerGrad)" filter="url(#shadow)"/>
+  <text x="450" y="62" text-anchor="middle" font-size="26" font-weight="800" fill="#FF8C42">🦛  TRIPOPOTAMUS</text>
+  <text x="450" y="90" text-anchor="middle" font-size="12" fill="#94A3B8" letter-spacing="2">END-TO-END AI TRAVEL PLANNER — ARCHITECTURE</text>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 1 — USER INPUT -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="145" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 1</text>
+  <rect x="160" y="152" width="580" height="70" rx="12" fill="url(#uiGrad)" filter="url(#shadow)"/>
+  <text x="450" y="181" text-anchor="middle" font-size="15" font-weight="700" fill="white">User Input  (Gradio UI)</text>
+  <text x="450" y="203" text-anchor="middle" font-size="11" fill="white" opacity="0.8">Destination · Origin · Dates · Travellers · Budget Slider · Preferences</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="450" y1="222" x2="450" y2="252" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 2 — PARALLEL AGENTS -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="275" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 2</text>
+  <!-- Parallel container -->
+  <rect x="60" y="282" width="780" height="180" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="450" y="305" text-anchor="middle" font-size="10" font-weight="700" fill="#C2410C" font-style="italic" letter-spacing="1">PARALLEL EXECUTION  —  asyncio.gather()</text>
+
+  <!-- Flight Agent -->
+  <rect x="80" y="315" width="165" height="125" rx="12" fill="url(#agentGrad)" filter="url(#shadow)"/>
+  <text x="162" y="358" text-anchor="middle" font-size="22">✈️</text>
+  <text x="162" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="white">Flight</text>
+  <text x="162" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="white">Agent</text>
+  <text x="162" y="425" text-anchor="middle" font-size="9" fill="white" opacity="0.8">Flights by tier</text>
+
+  <!-- Hotel Agent -->
+  <rect x="268" y="315" width="165" height="125" rx="12" fill="url(#agentGrad)" filter="url(#shadow)"/>
+  <text x="350" y="358" text-anchor="middle" font-size="22">🏨</text>
+  <text x="350" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="white">Hotel</text>
+  <text x="350" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="white">Agent</text>
+  <text x="350" y="425" text-anchor="middle" font-size="9" fill="white" opacity="0.8">Hotels by tier</text>
+
+  <!-- Activities Agent -->
+  <rect x="456" y="315" width="165" height="125" rx="12" fill="url(#agentGrad)" filter="url(#shadow)"/>
+  <text x="538" y="358" text-anchor="middle" font-size="22">🎯</text>
+  <text x="538" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="white">Activities</text>
+  <text x="538" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="white">Agent</text>
+  <text x="538" y="425" text-anchor="middle" font-size="9" fill="white" opacity="0.8">Activities by tier</text>
+
+  <!-- Transport Agent -->
+  <rect x="644" y="315" width="165" height="125" rx="12" fill="url(#agentGrad)" filter="url(#shadow)"/>
+  <text x="726" y="358" text-anchor="middle" font-size="22">🚗</text>
+  <text x="726" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="white">Transport</text>
+  <text x="726" y="403" text-anchor="middle" font-size="13" font-weight="700" fill="white">Agent</text>
+  <text x="726" y="425" text-anchor="middle" font-size="9" fill="white" opacity="0.8">Transport by tier</text>
+
+  <!-- Fan-in arrows: User → Agents -->
+  <line x1="380" y1="222" x2="162" y2="313" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="420" y1="222" x2="350" y2="313" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="480" y1="222" x2="538" y2="313" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="520" y1="222" x2="726" y2="313" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- Fan-out arrows: Agents → Package Builder -->
+  <line x1="162" y1="440" x2="380" y2="500" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="350" y1="440" x2="420" y2="500" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="538" y1="440" x2="480" y2="500" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="726" y1="440" x2="520" y2="500" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 3 — PACKAGE BUILDER -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="523" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 3</text>
+  <rect x="160" y="508" width="580" height="70" rx="12" fill="url(#serviceGrad)" filter="url(#shadow)"/>
+  <text x="450" y="537" text-anchor="middle" font-size="15" font-weight="700" fill="white">Package Builder  (Python Service)</text>
+  <text x="450" y="559" text-anchor="middle" font-size="11" fill="white" opacity="0.8">Assembles cheap · mid-range · luxury packages  ·  Budget constraint applied</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="450" y1="578" x2="450" y2="608" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 4 — PACKAGE SELECTION -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="632" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 4</text>
+  <rect x="160" y="615" width="580" height="70" rx="12" fill="url(#uiGrad)" filter="url(#shadow)"/>
+  <text x="450" y="644" text-anchor="middle" font-size="15" font-weight="700" fill="white">Package Selection  (Gradio UI)</text>
+  <text x="450" y="666" text-anchor="middle" font-size="11" fill="white" opacity="0.8">Displays within-budget &amp; over-budget packages  ·  User picks a tier</text>
+
+  <!-- Arrow 4→5 -->
+  <line x1="450" y1="685" x2="450" y2="715" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 5 — ITINERARY AGENT -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="739" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 5</text>
+  <rect x="160" y="722" width="580" height="70" rx="12" fill="url(#agentGrad)" filter="url(#shadow)"/>
+  <text x="450" y="751" text-anchor="middle" font-size="15" font-weight="700" fill="white">🗓️  Itinerary Agent</text>
+  <text x="450" y="773" text-anchor="middle" font-size="11" fill="white" opacity="0.8">Builds day-by-day plan from hotel · activities · flight · transport</text>
+
+  <!-- Arrow 5→6 -->
+  <line x1="450" y1="792" x2="450" y2="822" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 6 — TRAVEL DASHBOARD -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="846" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 6</text>
+  <rect x="160" y="829" width="580" height="70" rx="12" fill="url(#uiGrad)" filter="url(#shadow)"/>
+  <text x="450" y="858" text-anchor="middle" font-size="15" font-weight="700" fill="white">Travel Dashboard  (Gradio UI)</text>
+  <text x="450" y="880" text-anchor="middle" font-size="11" fill="white" opacity="0.8">Renders flight · hotel · activities · transport · day-by-day itinerary</text>
+
+  <!-- Arrow 6→7 -->
+  <line x1="450" y1="899" x2="450" y2="929" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 7 — EMAIL AGENT -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="953" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 7</text>
+  <rect x="160" y="936" width="580" height="70" rx="12" fill="url(#agentGrad)" filter="url(#shadow)"/>
+  <text x="450" y="965" text-anchor="middle" font-size="15" font-weight="700" fill="white">📧  Email Agent</text>
+  <text x="450" y="987" text-anchor="middle" font-size="11" fill="white" opacity="0.8">Composes a personalised itinerary confirmation email</text>
+
+  <!-- Arrow 7→8 -->
+  <line x1="450" y1="1006" x2="450" y2="1036" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STEP 8 — EMAIL PREVIEW -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="40" y="1060" font-size="9" font-weight="700" fill="#94A3B8" letter-spacing="2" font-family="monospace">STEP 8</text>
+  <rect x="160" y="1043" width="580" height="70" rx="12" fill="url(#uiGrad)" filter="url(#shadow)"/>
+  <text x="450" y="1072" text-anchor="middle" font-size="15" font-weight="700" fill="white">Email Preview  (Gradio UI)</text>
+  <text x="450" y="1094" text-anchor="middle" font-size="11" fill="white" opacity="0.8">Formatted subject + body  ·  Ready to copy or send</text>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- LEGEND -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <rect x="30" y="1128" width="840" height="38" rx="10" fill="white" opacity="0.6"/>
+
+  <!-- UI -->
+  <rect x="50"  y="1138" width="18" height="18" rx="4" fill="url(#uiGrad)"/>
+  <text x="76"  y="1151" font-size="11" fill="#374151" font-weight="600">Gradio UI Layer</text>
+  <!-- Agent -->
+  <rect x="230" y="1138" width="18" height="18" rx="4" fill="url(#agentGrad)"/>
+  <text x="256" y="1151" font-size="11" fill="#374151" font-weight="600">AI Agent</text>
+  <!-- Service -->
+  <rect x="380" y="1138" width="18" height="18" rx="4" fill="url(#serviceGrad)"/>
+  <text x="406" y="1151" font-size="11" fill="#374151" font-weight="600">Python Service</text>
+  <!-- Parallel -->
+  <rect x="560" y="1138" width="18" height="18" rx="4" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="586" y="1151" font-size="11" fill="#374151" font-weight="600">Parallel Execution Block</text>
+</svg>
