@@ -1,10 +1,10 @@
 from pydantic import BaseModel
 from agents import Agent, Runner, InputGuardrail, GuardrailFunctionOutput, RunContextWrapper
 
-
+# Using Pydantic For Data Validation and Object Modeling
 class TravelInputCheck(BaseModel):
     is_valid: bool
-    reason: str  # shown to the user if is_valid is False
+    reason: str
 
 
 _checker = Agent(

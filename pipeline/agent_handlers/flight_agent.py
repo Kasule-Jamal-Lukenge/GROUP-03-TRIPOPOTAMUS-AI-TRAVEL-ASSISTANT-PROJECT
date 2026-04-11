@@ -1,13 +1,16 @@
-from agents import Agent
+from agents import Agent, WebSearchTool
 from pipeline.models import FlightRecommendation
 
 
 def create_flight_agent(origin: str, destination: str, days: int, num_travelers: int) -> Agent:
     return Agent(
         name="Flight Agent",
+        tools=[WebSearchTool()],
         instructions=f"""
             You are a flight recommendation specialist.
             Your job is to suggest round-trip flights from {origin} to {destination} for {num_travelers} traveler(s) on a {days}-day trip.
+            Use the web search tool to find real airlines, current routes, and realistic
+            pricing between {origin} and {destination}.
 
             Return a list of FlightRecommendation objects covering all three budget tiers:
             - cheap    : budget airlines, basic economy, possible layovers or red-eyes

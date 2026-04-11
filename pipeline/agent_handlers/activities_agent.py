@@ -1,13 +1,16 @@
-from agents import Agent
+from agents import Agent, WebSearchTool
 from pipeline.models import ActivityRecommendation
 
 
 def create_activities_agent(destination: str, days: int) -> Agent:
     return Agent(
         name="Activities Agent",
+        tools=[WebSearchTool()],
         instructions=f"""
             You are an activities and experiences specialist.
             Your job is to suggest activities in {destination} for a {days}-day trip.
+            Use the web search tool to find real, up-to-date attractions, tours, and
+            experiences available at the destination.
 
             Return a list of ActivityRecommendation objects covering all three budget tiers:
             - cheap    : free or low-cost activities (nature, self-guided, public attractions)

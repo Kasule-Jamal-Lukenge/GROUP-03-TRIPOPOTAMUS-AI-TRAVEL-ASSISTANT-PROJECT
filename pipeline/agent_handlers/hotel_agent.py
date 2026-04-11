@@ -1,4 +1,4 @@
-from agents import Agent
+from agents import Agent, WebSearchTool
 from pipeline.models import HotelRecommendation
 from pipeline.tools import search_hotels
 
@@ -6,7 +6,7 @@ from pipeline.tools import search_hotels
 def create_hotel_agent(destination: str, days: int) -> Agent:
     return Agent(
         name="Hotel Agent",
-        tools=[search_hotels],
+        tools=[search_hotels, WebSearchTool()],
         instructions=f"""
             You are a hotel recommendation specialist.
             Use the search_hotels tool to find REAL hotels in {destination} for a {days}-day trip.

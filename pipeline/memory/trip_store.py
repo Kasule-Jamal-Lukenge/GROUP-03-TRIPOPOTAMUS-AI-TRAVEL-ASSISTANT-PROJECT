@@ -43,7 +43,7 @@ def init_db() -> None:
 
 def upsert_user(user_id: str, destination: str, tier: str, display_name: str = "") -> None:
     """Create or update a user profile, updating frequent destinations."""
-    # Derive a readable display name when none is provided
+    # Deriving a readable display name when none is provided
     if not display_name:
         display_name = user_id.split("@")[0].replace(".", " ").replace("_", " ").title()
 
@@ -138,7 +138,7 @@ def get_upcoming_trips(user_id: str) -> List[Dict[str, Any]]:
         trips.append(t)
     return trips
 
-# Colors for the packages
+# will be defining colours for the packages
 TIER_COLORS = {
     "cheap":  {"bg": "#D1FAE5", "text": "#065F46", "border": "#6EE7B7"},
     "medium": {"bg": "#DBEAFE", "text": "#1E40AF", "border": "#93C5FD"},

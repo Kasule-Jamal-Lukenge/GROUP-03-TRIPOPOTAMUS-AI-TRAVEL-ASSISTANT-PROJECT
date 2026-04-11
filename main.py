@@ -46,7 +46,7 @@ async def run_travel_pipeline() -> None:
     flights    = results[2].final_output
     transports = results[3].final_output
 
-    # Constraint Agent assembling & optimizing packages
+    # Assembling and optimising packages via the Constraint Agent
     print("Running Constraint Agent to assemble optimised packages...")
     constraint_agent, constraint_input = create_constraint_agent(
         hotels, activities, flights, transports,
@@ -59,7 +59,7 @@ async def run_travel_pipeline() -> None:
     within_budget = [p for p in all_packages if p.within_budget]
     over_budget   = [p for p in all_packages if not p.within_budget]
 
-    # Displaying the packages and letting the user pick
+    # Displaying packages and letting the user pick
     display_all_packages(within_budget, over_budget, total_budget)
     selected_package = prompt_user_choice(within_budget, over_budget, total_budget)
 
@@ -69,7 +69,7 @@ async def run_travel_pipeline() -> None:
 
     print(f"\nGreat! Building your itinerary for the {selected_package.tier} package...")
 
-    # Itinerary Agent
+    # Running the Itinerary Agent
     flight_lines = ""
     if selected_package.flight:
         f = selected_package.flight
@@ -105,7 +105,7 @@ async def run_travel_pipeline() -> None:
 
     itinerary: ItineraryRecommendation = itinerary_result.final_output
 
-    # Persist the trip
+    # Persisting the trip
     check_in_str  = ""
     check_out_str = ""
     save_trip(
@@ -123,7 +123,7 @@ async def run_travel_pipeline() -> None:
         total_cost=itinerary.total_cost,
     )
 
-    # Printing the final itinerary
+    # will be printing the final itinerary
     print("\n" + "=" * 60)
     print("  YOUR ITINERARY")
     print("=" * 60)

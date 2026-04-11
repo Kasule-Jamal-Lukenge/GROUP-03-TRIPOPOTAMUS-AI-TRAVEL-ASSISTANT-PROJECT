@@ -1,13 +1,16 @@
-from agents import Agent
+from agents import Agent, WebSearchTool
 from pipeline.models import TransportRecommendation
 
 
 def create_transport_agent(destination: str, days: int) -> Agent:
     return Agent(
         name="Transport Agent",
+        tools=[WebSearchTool()],
         instructions=f"""
             You are a local transportation specialist.
             Your job is to suggest local transport options in {destination} for a {days}-day trip.
+            Use the web search tool to find real transport providers, rental companies,
+            and current pricing available in {destination}.
 
             Return a list of TransportRecommendation objects covering all three budget tiers:
             - cheap    : public transit, shared shuttles, or on-foot exploration

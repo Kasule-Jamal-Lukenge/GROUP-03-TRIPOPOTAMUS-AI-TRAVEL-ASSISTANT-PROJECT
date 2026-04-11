@@ -12,7 +12,7 @@ def prompt_user_choice(
     Otherwise, let them pick within-budget or over-budget packages.
     """
 
-    # ── No packages within budget ──────────────────────────────────────────
+    # Handling the case where no packages are within budget
     if not within:
         print("\n❌ Oops! Sorry, there are no packages within your budget.")
         cheapest = min(over, key=lambda p: p.total_cost) if over else None
@@ -21,7 +21,7 @@ def prompt_user_choice(
             print(f"   You would need to increase your budget by ${cheapest.total_cost - budget:.0f} to afford it.")
         return None
 
-    # ── Packages exist within budget ───────────────────────────────────────
+    # Handling packages that exist within budget
     print("\nWould you like to:")
     print("  1. Choose from the recommended packages (within your budget)")
     print("  2. Explore a package outside your budget")

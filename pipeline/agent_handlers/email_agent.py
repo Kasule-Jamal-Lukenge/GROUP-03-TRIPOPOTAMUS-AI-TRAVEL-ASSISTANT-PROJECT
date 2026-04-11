@@ -50,38 +50,172 @@ def build_trip_email_html(
     date_range: str,
     package_name: str,
     summary: str,
+    daily_plan: list = None,
+    total_cost: float = 0,
+    hotel=None,
+    flight=None,
+    transport=None,
+    activities: list = None,
+    num_travelers: int = 1,
 ) -> str:
+
+    # ── Daily plan section ──────────────────────────────────────────────────
+    daily_html = ""
+    if daily_plan:
+        days_rows = "".join(
+            f'<div style="padding:10px 0; border-bottom:1px solid #eef0f3;">'
+            f'<span style="color:#FF8C42; font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em;">Day {i + 1}</span>'
+            f'<p style="margin:4px 0 0 0; font-size:14px; line-height:1.6; color:#374151;">{day}</p>'
+            f'</div>'
+            for i, day in enumerate(daily_plan)
+        )
+        daily_html = f"""
+        <div style="margin:24px 0;">
+            <h3 style="font-size:15px; font-weight:700; color:#0D1B2A; text-transform:uppercase;
+                       letter-spacing:0.08em; border-bottom:2px solid #FF8C42; padding-bottom:6px; margin-bottom:0;">
+                🗓️ Day-by-Day Itinerary
+            </h3>
+            {days_rows}
+        </div>"""
+
+    # ── Flight section ──────────────────────────────────────────────────────
+    flight_html = ""
+    if flight:
+        flight_html = f"""
+        <div style="margin:24px 0;">
+            <h3 style="font-size:15px; font-weight:700; color:#0D1B2A; text-transform:uppercase;
+                       letter-spacing:0.08em; border-bottom:2px solid #FF8C42; padding-bottom:6px;">
+                ✈️ Flight Details
+            </h3>
+            <div style="background:#f8f9fb; border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.8;">
+                <p style="margin:0;"><strong>Airline:</strong> {flight.airline}</p>
+                <p style="margin:0;"><strong>Route:</strong> {flight.departure_airport} → {flight.arrival_airport}</p>
+                <p style="margin:0;"><strong>Departure:</strong> {flight.departure_time} &nbsp;|&nbsp; <strong>Arrival:</strong> {flight.arrival_time}</p>
+                <p style="margin:0;"><strong>Duration:</strong> {flight.duration_hours:.1f} hours</p>
+                <p style="margin:0;"><strong>Cost:</strong> ${flight.price_per_person:,.0f} / person
+                    ({f"${flight.price_per_person * num_travelers:,.0f} total for {num_travelers} traveller(s)"})</p>
+            </div>
+        </div>"""
+
+    # ── Hotel section ───────────────────────────────────────────────────────
+    hotel_html = ""
+    if hotel:
+        hotel_html = f"""
+        <div style="margin:24px 0;">
+            <h3 style="font-size:15px; font-weight:700; color:#0D1B2A; text-transform:uppercase;
+                       letter-spacing:0.08em; border-bottom:2px solid #FF8C42; padding-bottom:6px;">
+                🏨 Accommodation
+            </h3>
+            <div style="background:#f8f9fb; border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.8;">
+                <p style="margin:0;"><strong>{hotel.hotel_name}</strong></p>
+                <p style="margin:0; color:#64748B;">{hotel.location}</p>
+                <p style="margin:0;">${hotel.price_per_night:,.0f} / night &nbsp;·&nbsp; {hotel.description}</p>
+            </div>
+        </div>"""
+
+    # ── Activities section ──────────────────────────────────────────────────
+    activities_html = ""
+    if activities:
+        act_rows = "".join(
+            f'<div style="display:flex; justify-content:space-between; align-items:flex-start;'
+            f'padding:8px 0; border-bottom:1px solid #eef0f3; font-size:13px;">'
+            f'<div><strong style="color:#374151;">{a.activity_name}</strong>'
+            f'<span style="color:#94A3B8; margin-left:6px;">· {a.duration_hours:.0f}h</span>'
+            f'<p style="margin:2px 0 0 0; color:#64748B; font-size:12px;">{a.description}</p></div>'
+            f'<span style="white-space:nowrap; color:#FF8C42; font-weight:600; margin-left:12px;">'
+            f'{"Free" if a.price == 0 else f"${a.price:,.0f}/person"}</span>'
+            f'</div>'
+            for a in activities
+        )
+        activities_html = f"""
+        <div style="margin:24px 0;">
+            <h3 style="font-size:15px; font-weight:700; color:#0D1B2A; text-transform:uppercase;
+                       letter-spacing:0.08em; border-bottom:2px solid #FF8C42; padding-bottom:6px; margin-bottom:0;">
+                🎯 Activities
+            </h3>
+            {act_rows}
+        </div>"""
+
+    # ── Transport section ───────────────────────────────────────────────────
+    transport_html = ""
+    if transport:
+        transport_html = f"""
+        <div style="margin:24px 0;">
+            <h3 style="font-size:15px; font-weight:700; color:#0D1B2A; text-transform:uppercase;
+                       letter-spacing:0.08em; border-bottom:2px solid #FF8C42; padding-bottom:6px;">
+                🚗 Local Transport
+            </h3>
+            <div style="background:#f8f9fb; border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.8;">
+                <p style="margin:0;"><strong>{transport.transport_type}</strong>
+                    &nbsp;·&nbsp; ${transport.price_per_day:,.0f} / day</p>
+                <p style="margin:0; color:#64748B;">{transport.description}</p>
+            </div>
+        </div>"""
+
+    # ── Cost summary ────────────────────────────────────────────────────────
+    cost_html = ""
+    if total_cost:
+        cost_html = f"""
+        <div style="background:#0D1B2A; border-radius:10px; padding:16px 20px; margin:24px 0; text-align:center;">
+            <p style="margin:0; color:#94A3B8; font-size:11px; text-transform:uppercase; letter-spacing:0.1em;">
+                Estimated Total Cost
+            </p>
+            <p style="margin:4px 0 0 0; font-size:26px; font-weight:800;
+                      background:linear-gradient(90deg,#FF8C42,#FFD166);
+                      -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+                ${total_cost:,.0f}
+            </p>
+            <p style="margin:4px 0 0 0; color:#64748B; font-size:12px;">
+                for {num_travelers} traveller{"s" if num_travelers != 1 else ""}
+            </p>
+        </div>"""
+
     return f"""
     <html>
-        <body style="margin:0; padding:0; background-color:#f4f4f4; font-family:Arial, sans-serif; color:#111111;">
-            <div style="max-width:600px; margin:30px auto; background:#ffffff; border-radius:16px; overflow:hidden; border:1px solid #dddddd;">
+        <body style="margin:0; padding:0; background-color:#EEF2F7; font-family:Arial, sans-serif; color:#111111;">
+            <div style="max-width:620px; margin:30px auto; background:#ffffff; border-radius:16px;
+                        overflow:hidden; border:1px solid #dddddd; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
 
-                <div style="background:#3f6278; padding:24px; text-align:center;">
-                    <h1 style="margin:0; color:#ffffff; font-size:28px;">Tripopotamus</h1>
-                    <p style="margin:8px 0 0 0; color:#f3f3f3; font-size:15px;">Your trip confirmation</p>
+                <div style="background:linear-gradient(135deg,#0D1B2A 0%,#1B3A5C 55%,#0F4C81 100%);
+                            padding:28px; text-align:center;">
+                    <h1 style="margin:0; font-size:30px; font-weight:800;
+                               background:linear-gradient(90deg,#FF8C42,#FFD166);
+                               -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+                        🦛 TRIPOPOTAMUS
+                    </h1>
+                    <p style="margin:6px 0 0 0; color:#94A3B8; font-size:13px; letter-spacing:0.15em; text-transform:uppercase;">
+                        Your Complete Trip Itinerary
+                    </p>
                 </div>
 
                 <div style="padding:28px;">
-                    <h2 style="margin-top:0; font-size:22px; color:#111111;">Your trip is confirmed</h2>
 
-                    <p style="font-size:16px; line-height:1.6;">
-                        Thank you for using Tripopotamus. Here are your confirmed trip details:
-                    </p>
+                    <h2 style="margin-top:0; font-size:22px; color:#0D1B2A;">
+                        📍 {destination}
+                    </h2>
 
-                    <div style="background:#f8f9fb; border:1px solid #e3e6eb; border-radius:12px; padding:18px; margin:20px 0;">
-                        <p style="margin:0 0 10px 0;"><strong>Destination:</strong> {destination}</p>
-                        <p style="margin:0 0 10px 0;"><strong>Dates:</strong> {date_range}</p>
-                        <p style="margin:0 0 10px 0;"><strong>Package:</strong> {package_name}</p>
-                        <p style="margin:0;"><strong>Summary:</strong> {summary}</p>
+                    <div style="background:#f8f9fb; border:1px solid #e3e6eb; border-radius:12px;
+                                padding:16px 20px; margin-bottom:20px; font-size:14px; line-height:1.9;">
+                        <p style="margin:0;"><strong>Dates:</strong> {date_range}</p>
+                        <p style="margin:0;"><strong>Package:</strong> {package_name}</p>
+                        <p style="margin:0;"><strong>Travellers:</strong> {num_travelers}</p>
+                        <p style="margin:0; color:#64748B; font-style:italic; margin-top:8px;">{summary}</p>
                     </div>
 
-                    <p style="font-size:15px; line-height:1.6; margin-bottom:0;">
-                        We hope you have a great trip.
+                    {cost_html}
+                    {flight_html}
+                    {hotel_html}
+                    {activities_html}
+                    {transport_html}
+                    {daily_html}
+
+                    <p style="font-size:14px; color:#64748B; line-height:1.6; margin-top:24px;">
+                        We hope you have an incredible trip. Safe travels from the Tripopotamus team! 🦛✈️
                     </p>
                 </div>
 
-                <div style="background:#f0f2f5; padding:16px; text-align:center; font-size:13px; color:#666666;">
-                    Tripopotamus Travel Planner
+                <div style="background:#f0f2f5; padding:16px; text-align:center; font-size:12px; color:#94A3B8;">
+                    Tripopotamus — AI-Powered Travel Planning
                 </div>
             </div>
         </body>

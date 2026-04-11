@@ -16,7 +16,7 @@ async def search_hotels(destination: str, radius_km: int = 15) -> str:
 
     async with httpx.AsyncClient(timeout=15.0) as client:
 
-        # ── Step 1: Geocode destination → lat/lon ─────────────────────────────
+        # Function to encode the destination to lat/lon
         geo_resp = await client.get(
             "https://api.geoapify.com/v1/geocode/search",
             params={
@@ -34,7 +34,7 @@ async def search_hotels(destination: str, radius_km: int = 15) -> str:
         coords = geo_data["features"][0]["geometry"]["coordinates"]
         lon, lat = coords[0], coords[1]
 
-        # ── Step 2: Query hotels within radius ────────────────────────────────
+        # Querying hotels within the search radius
         places_resp = await client.get(
             "https://api.geoapify.com/v2/places",
             params={
@@ -51,7 +51,7 @@ async def search_hotels(destination: str, radius_km: int = 15) -> str:
     if not features:
         return f"No hotels found within {radius_km}km of {destination}. Try increasing the radius."
 
-    # ── Format results ────────────────────────────────────────────────────────
+    # Formatting the search results
     lines = [f"Hotels found near {destination} (source: Geoapify / OpenStreetMap):\n"]
     for feature in features:
         props = feature.get("properties", {})

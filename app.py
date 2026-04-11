@@ -609,9 +609,7 @@ CSS = """
 }
 """
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  HTML Renderers
-# ══════════════════════════════════════════════════════════════════════════════
+# will be rendering HTML
 
 TIER_META = {
     "cheap":  {"label": "Budget",    "emoji": "💚", "cls": "cheap"},
@@ -724,7 +722,7 @@ def render_packages_html(packages: list) -> str:
     order = ["recommended", "cheapest", "medium", "luxury"]
     pkg_map = {p.package_label: p for p in packages}
     sorted_pkgs = [pkg_map[lbl] for lbl in order if lbl in pkg_map]
-    # Append any extras not in the expected labels
+    # will be appending any extras not in the expected labels
     for p in packages:
         if p not in sorted_pkgs:
             sorted_pkgs.append(p)
@@ -893,9 +891,7 @@ def render_email_html(email: EmailContent) -> str:
 <div class="email-preview">{email.body}</div>"""
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  Pipeline Handlers
-# ══════════════════════════════════════════════════════════════════════════════
+# will be handling the pipeline
 
 LOADING_HTML = """
 <div class="tp-loading">
@@ -928,16 +924,17 @@ EMAIL_LOADING_HTML = """
 import re as _re
 
 def _validate_inputs(destination, origin, check_in, check_out, num_travelers, total_budget):
-    # ── Required fields ────────────────────────────────────────────────────────
+    # will be validating required fields
     if not destination or not destination.strip():
         return None, None, '<div class="tp-alert-error">⚠️ Please enter a destination.</div>'
     if not origin or not origin.strip():
         return None, None, '<div class="tp-alert-error">⚠️ Please enter your departure city.</div>'
 
-    # Same origin / destination     if destination.strip().lower() == origin.strip().lower():
+    # will be checking if destination and origin are the same
+    if destination.strip().lower() == origin.strip().lower():
         return None, None, '<div class="tp-alert-error">⚠️ Destination and departure city cannot be the same.</div>'
 
-    # Dates
+    # will be validating dates
     try:
         d1 = datetime.strptime(check_in.strip(), "%Y-%m-%d").date()
         d2 = datetime.strptime(check_out.strip(), "%Y-%m-%d").date()
@@ -953,13 +950,13 @@ def _validate_inputs(destination, origin, check_in, check_out, num_travelers, to
     if days > 90:
         return None, None, '<div class="tp-alert-error">⚠️ Trip duration cannot exceed 90 days.</div>'
 
-    # ── Travellers ────────────────────────────────────────────────────────────
+    # will be validating travellers
     if num_travelers < 1:
         return None, None, '<div class="tp-alert-error">⚠️ Number of travellers must be at least 1.</div>'
     if num_travelers > 20:
         return None, None, '<div class="tp-alert-error">⚠️ This planner supports up to 20 travellers.</div>'
 
-    # ── Budget ────────────────────────────────────────────────────────────────
+    # will be validating budget
     min_budget = 50 * num_travelers * days
     if total_budget <= 0:
         return None, None, '<div class="tp-alert-error">⚠️ Total budget must be greater than $0.</div>'
@@ -1035,7 +1032,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
 
     label_meta = LABEL_META.get(package.package_label, {"title": package.package_label.title(), "emoji": ""})
 
-    # Colour palette
+    # will be defining the colour palette
     NAVY   = (13,  27,  42)
     ORANGE = (255, 107, 53)
     LIGHT  = (241, 245, 249)
@@ -1047,7 +1044,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
     pdf.add_page()
     pdf.set_margins(20, 20, 20)
 
-    # ── Header banner ──────────────────────────────────────────────────────────
+    # will be rendering the header banner
     pdf.set_fill_color(*NAVY)
     pdf.rect(0, 0, 210, 38, style="F")
     pdf.set_xy(20, 8)
@@ -1060,14 +1057,14 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
     pdf.cell(0, 6, "AI-POWERED TRAVEL PLANNER  |  YOUR PERSONALISED ITINERARY", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(14)
 
-    # ── Package label pill ────────────────────────────────────────────────────
+    # will be rendering the package label pill
     pdf.set_fill_color(*ORANGE)
     pdf.set_text_color(255, 255, 255)
     pdf.set_font("Helvetica", "B", 9)
     pdf.cell(0, 7, f"  {_safe(label_meta['title']).upper()}  PACKAGE", new_x=XPos.LMARGIN, new_y=YPos.NEXT, fill=True)
     pdf.ln(4)
 
-    # ── Trip summary box ──────────────────────────────────────────────────────
+    # will be rendering the trip summary box
     pdf.set_fill_color(*LIGHT)
     pdf.set_draw_color(*LIGHT)
     pdf.rect(20, pdf.get_y(), 170, 44, style="F")
@@ -1099,7 +1096,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
         pdf.ln(3)
         pdf.set_text_color(*BLACK)
 
-    # ── Flight ────────────────────────────────────────────────────────────────
+    # will be rendering flight details
     if package.flight:
         f = package.flight
         section_title("FLIGHT DETAILS")
@@ -1112,7 +1109,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
         kv("Cost/Person", f"${f.price_per_person:,.0f}")
         pdf.ln(4)
 
-    # ── Transport ─────────────────────────────────────────────────────────────
+    # will be rendering transport details
     if package.transport:
         t = package.transport
         section_title("LOCAL TRANSPORT")
@@ -1122,7 +1119,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
         kv("Details",   t.description)
         pdf.ln(4)
 
-    # ── Activities ────────────────────────────────────────────────────────────
+    # will be rendering activities
     section_title("ACTIVITIES")
     pdf.set_font("Helvetica", "", 9)
     for act in package.activities:
@@ -1133,7 +1130,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
         pdf.cell(0, 6, _safe(f"{act.activity_name}  |  {price_str}  |  {act.duration_hours:.0f}h"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(4)
 
-    # ── Day-by-day plan ───────────────────────────────────────────────────────
+    # will be rendering the day-by-day plan
     section_title("DAY-BY-DAY ITINERARY")
     pdf.set_font("Helvetica", "", 9)
     for day in itinerary.daily_plan:
@@ -1141,7 +1138,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
         pdf.ln(1)
     pdf.ln(3)
 
-    # ── Summary box ───────────────────────────────────────────────────────────
+    # will be rendering the trip summary
     section_title("TRIP SUMMARY")
     pdf.set_fill_color(255, 247, 237)
     pdf.set_font("Helvetica", "I", 9)
@@ -1149,7 +1146,7 @@ def _make_download_file(itinerary: ItineraryRecommendation, package: TravelPacka
     pdf.multi_cell(0, 6, _safe(itinerary.summary), fill=True)
     pdf.ln(6)
 
-    # ── Footer ────────────────────────────────────────────────────────────────
+    # will be rendering the footer
     pdf.set_y(-20)
     pdf.set_font("Helvetica", "", 7)
     pdf.set_text_color(*GREY)
@@ -1181,14 +1178,14 @@ async def run_planning_pipeline(
     user_id      = (user_state or {}).get("email", "").strip()
     display_name = (user_state or {}).get("name", "").strip()
 
-    # ── Layer 1: email format ──────────────────────────────────────────────────
+    # Validating email format
     email_err = _validate_email(user_id)
     if email_err:
         yield ({"packages": [], "budget": 0, "days": 0}, "", gr.update(visible=False),
                gr.update(visible=False), email_err, [], gr.update(visible=False))
         return
 
-    # ── Layer 2: field-level Python checks ────────────────────────────────────
+    # Running field-level Python checks
     _, days, err = _validate_inputs(
         destination, origin, check_in, check_out, num_travelers, total_budget
     )
@@ -1201,7 +1198,7 @@ async def run_planning_pipeline(
     uid  = user_id.strip().lower() if user_id and user_id.strip() else "guest"
     name = display_name.strip() if display_name and display_name.strip() else ""
 
-    # ── Layer 3: LLM guardrail — are destination & origin real places? ─────────
+    # Running LLM guardrail to verify destination and origin are real places
     yield ({"packages": [], "budget": total_budget, "days": days},
            '<div class="tp-alert-info" style="text-align:center;padding:1rem;">🔍 Validating your travel details…</div>',
            gr.update(visible=True), gr.update(visible=False), "", [], gr.update(visible=False))
@@ -1245,7 +1242,7 @@ async def run_planning_pipeline(
     with trace("Tripopotamus — Constraint Agent"):
         constraint_result = await Runner.run(constraint_agent, constraint_input)
 
-    # Hard filter: discard any over-budget packages the LLM may have returned anyway
+    # Filtering out any over-budget packages
     all_packages = [p for p in constraint_result.final_output if p.total_cost <= total_budget]
 
     if not all_packages:
@@ -1447,6 +1444,13 @@ async def send_trip_email(itinerary_state, packages_state):
         date_range=date_range,
         package_name=package_name,
         summary=itinerary.summary,
+        daily_plan=itinerary.daily_plan,
+        total_cost=itinerary.total_cost,
+        hotel=package.hotel,
+        flight=package.flight,
+        transport=package.transport,
+        activities=package.activities,
+        num_travelers=int(packages_state.get("num_travelers", 1)),
     )
     subject = f"Your {itinerary.destination} Trip Confirmation — Tripopotamus"
 
@@ -1460,9 +1464,7 @@ async def send_trip_email(itinerary_state, packages_state):
         yield f'<div class="tp-alert-error">❌ Failed to send email: {result.get("message", "Unknown error")}</div>'
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  Gradio UI
-# ══════════════════════════════════════════════════════════════════════════════
+# will be building the Gradio UI
 
 today = date.today()
 default_check_in = (today + timedelta(days=30)).strftime("%Y-%m-%d")
@@ -1488,178 +1490,168 @@ def load_user_trips(user_id: str) -> str:
 
 with gr.Blocks(title="Tripopotamus - AI Travel Planner") as demo:
 
-    # ── Persistent state ──────────────────────────────────────────────────────
+    # will be initialising persistent state
     packages_data  = gr.State({"packages": [], "budget": 0, "days": 0})
     itinerary_data = gr.State(None)
     user_state     = gr.State({"name": "", "email": ""})
 
-    # ══════════════════════════════════════════════════════════════════════════
-    #  PAGE 1 — DASHBOARD  (landing page)
-    # ══════════════════════════════════════════════════════════════════════════
-    with gr.Group(visible=True, elem_classes="tp-page") as dashboard_page:
-
-        gr.HTML("""
+    # will be rendering Page 1 — the dashboard landing page
+    dash_header = gr.HTML("""
         <div class="tp-header">
             <h1>🦛 TRIPOPOTAMUS</h1>
             <p>AI-Powered End-to-End Travel Planner</p>
         </div>
+        """, visible=True)
+
+    with gr.Group(elem_classes="tp-card", visible=True) as dash_profile_card:
+        gr.HTML("""
+        <div class="tp-dash-welcome">
+            <h2>Where to next?</h2>
+            <p>Enter your details below to personalise your experience,<br>
+               view your past trips, and start planning a new adventure.</p>
+        </div>
         """)
 
-        with gr.Group(elem_classes="tp-card"):
-            gr.HTML("""
-            <div class="tp-dash-welcome">
-                <h2>Where to next?</h2>
-                <p>Enter your details below to personalise your experience,<br>
-                   view your past trips, and start planning a new adventure.</p>
-            </div>
-            """)
-
-            with gr.Row():
-                dash_name_in = gr.Textbox(
-                    label="Your Name",
-                    placeholder="e.g. Alex Johnson",
-                    scale=2,
-                )
-                dash_email_in = gr.Textbox(
-                    label="Email",
-                    placeholder="e.g. alex@example.com",
-                    scale=2,
-                )
-
-            dash_status = gr.HTML()
-
-            gr.HTML('<div style="height:0.75rem"></div>')
-            go_planner_btn = gr.Button(
-                "✈️  Plan a New Trip →",
-                variant="primary",
-                size="lg",
+        with gr.Row():
+            dash_name_in = gr.Textbox(
+                label="Your Name",
+                placeholder="e.g. Alex Johnson",
+                scale=2,
+            )
+            dash_email_in = gr.Textbox(
+                label="Email",
+                placeholder="e.g. alex@example.com",
+                scale=2,
             )
 
-        with gr.Group(elem_classes="tp-card", visible=False) as dash_trips_section:
-            gr.HTML('<div class="tp-section-title">🗂️ My Trips</div>')
-            dash_trips_html = gr.HTML()
+        dash_status = gr.HTML()
 
-    # ══════════════════════════════════════════════════════════════════════════
-    #  PAGE 2 — PLANNER
-    # ══════════════════════════════════════════════════════════════════════════
-    with gr.Group(visible=False, elem_classes="tp-page") as planner_page:
+        gr.HTML('<div style="height:0.75rem"></div>')
+        go_planner_btn = gr.Button(
+            "✈️  Plan a New Trip →",
+            variant="primary",
+            size="lg",
+        )
 
-        # ── Navigation bar ─────────────────────────────────────────────────
-        with gr.Row(elem_classes="tp-planner-nav"):
-            back_btn = gr.Button("← Dashboard", variant="secondary", scale=0, size="sm")
-            gr.HTML("""
-            <div style="flex:1;padding:0 0.5rem;">
-                <div class="tp-planner-nav-title">🦛 Tripopotamus — Trip Planner</div>
-                <div class="tp-planner-nav-sub">AI-Powered End-to-End Travel Planning</div>
-            </div>
-            """)
-            planner_user_chip = gr.HTML()
+    with gr.Group(elem_classes="tp-card", visible=False) as dash_trips_section:
+        gr.HTML('<div class="tp-section-title">🗂️ My Trips</div>')
+        dash_trips_html = gr.HTML()
 
-        # ── Step 1 · Trip Details ───────────────────────────────────────────
-        with gr.Group(elem_classes="tp-card"):
-            gr.HTML('<div class="tp-section-title">✈️ Step 1 — Plan Your Trip</div>')
+    # will be rendering Page 2 — the trip planner
 
-            with gr.Row():
-                destination_in = gr.Textbox(
-                    label="Destination",
-                    placeholder="e.g. Yellowstone National Park",
-                    scale=2,
-                )
-                origin_in = gr.Textbox(
-                    label="Departing From",
-                    placeholder="e.g. New York, NY",
-                    scale=2,
-                )
+    # will be rendering the navigation bar
+    with gr.Row(elem_classes="tp-planner-nav", visible=False) as planner_nav_row:
+        back_btn = gr.Button("← Dashboard", variant="secondary", scale=0, size="sm")
+        gr.HTML("""
+        <div style="flex:1;padding:0 0.5rem;">
+            <div class="tp-planner-nav-title">🦛 Tripopotamus — Trip Planner</div>
+            <div class="tp-planner-nav-sub">AI-Powered End-to-End Travel Planning</div>
+        </div>
+        """)
+        planner_user_chip = gr.HTML()
 
-            check_in_in  = gr.Textbox(value=default_check_in,  elem_id="check_in_hidden",  visible=False)
-            check_out_in = gr.Textbox(value=default_check_out, elem_id="check_out_hidden", visible=False)
+    # will be rendering Step 1 — trip details
+    with gr.Group(elem_classes="tp-card", visible=False) as planner_form_card:
+        gr.HTML('<div class="tp-section-title">✈️ Step 1 — Plan Your Trip</div>')
 
-            with gr.Row():
-                gr.HTML(f"""
-                <div class="tp-date-wrap">
-                    <div>
-                        <label class="tp-field-label">📅 Date From</label>
-                        <input type="date" class="tp-date-input" id="check_in_picker" value="{default_check_in}"
-                            oninput="var el=document.querySelector('#check_in_hidden textarea');if(el){{el.value=this.value;el.dispatchEvent(new Event('input',{{bubbles:true}}));}}"
-                        />
-                    </div>
-                    <div>
-                        <label class="tp-field-label">📅 Date To</label>
-                        <input type="date" class="tp-date-input" id="check_out_picker" value="{default_check_out}"
-                            oninput="var el=document.querySelector('#check_out_hidden textarea');if(el){{el.value=this.value;el.dispatchEvent(new Event('input',{{bubbles:true}}));}}"
-                        />
-                    </div>
+        with gr.Row():
+            destination_in = gr.Textbox(
+                label="Destination",
+                placeholder="e.g. Yellowstone National Park",
+                scale=2,
+            )
+            origin_in = gr.Textbox(
+                label="Departing From",
+                placeholder="e.g. New York, NY",
+                scale=2,
+            )
+
+        check_in_in  = gr.Textbox(value=default_check_in,  elem_id="check_in_hidden",  visible=False)
+        check_out_in = gr.Textbox(value=default_check_out, elem_id="check_out_hidden", visible=False)
+
+        with gr.Row():
+            gr.HTML(f"""
+            <div class="tp-date-wrap">
+                <div>
+                    <label class="tp-field-label">📅 Date From</label>
+                    <input type="date" class="tp-date-input" id="check_in_picker" value="{default_check_in}"
+                        oninput="var el=document.querySelector('#check_in_hidden textarea');if(el){{el.value=this.value;el.dispatchEvent(new Event('input',{{bubbles:true}}));}}"
+                    />
                 </div>
-                """, scale=2)
-                travelers_in = gr.Number(
-                    label="Number of Travellers",
-                    value=2, minimum=1, maximum=20, precision=0,
-                    scale=1,
-                )
-
-            budget_in = gr.Slider(
-                label="Total Trip Budget (USD)",
-                minimum=500, maximum=50000, step=100, value=3000,
-                info="The total amount you are willing to spend for the entire trip (all travellers combined).",
+                <div>
+                    <label class="tp-field-label">📅 Date To</label>
+                    <input type="date" class="tp-date-input" id="check_out_picker" value="{default_check_out}"
+                        oninput="var el=document.querySelector('#check_out_hidden textarea');if(el){{el.value=this.value;el.dispatchEvent(new Event('input',{{bubbles:true}}));}}"
+                    />
+                </div>
+            </div>
+            """, scale=2)
+            travelers_in = gr.Number(
+                label="Number of Travellers",
+                value=2, minimum=1, maximum=20, precision=0,
+                scale=1,
             )
 
-            preferences_in = gr.CheckboxGroup(
-                choices=[
-                    "Adventure & Outdoor", "Culture & History", "Food & Dining",
-                    "Relaxation & Wellness", "Nature & Wildlife", "Shopping",
-                    "Nightlife & Entertainment", "Family-Friendly",
-                ],
-                label="Travel Preferences (optional)",
+        budget_in = gr.Slider(
+            label="Total Trip Budget (USD)",
+            minimum=500, maximum=50000, step=100, value=3000,
+            info="The total amount you are willing to spend for the entire trip (all travellers combined).",
+        )
+
+        preferences_in = gr.CheckboxGroup(
+            choices=[
+                "Adventure & Outdoor", "Culture & History", "Food & Dining",
+                "Relaxation & Wellness", "Nature & Wildlife", "Shopping",
+                "Nightlife & Entertainment", "Family-Friendly",
+            ],
+            label="Travel Preferences (optional)",
+        )
+
+        with gr.Row():
+            plan_btn  = gr.Button("✈️  Find My Perfect Trip", variant="primary", size="lg", scale=3)
+            clear_btn = gr.Button("🗑️  Clear",                variant="secondary", size="lg", scale=1)
+        plan_status = gr.HTML()
+
+    # Rendering Step — package cards
+    with gr.Group(elem_classes="tp-card", visible=False) as packages_section:
+        gr.HTML('<div class="tp-section-title">🧳 Step 2 — Your Travel Packages</div>')
+        packages_html = gr.HTML()
+
+    # Rendering the chat selection section
+    with gr.Group(elem_classes="tp-card", visible=False) as chat_section:
+        gr.HTML('<div class="tp-section-title">💬 Step 3 — Choose Your Package</div>')
+        chatbot = gr.Chatbot(height=300, show_label=False)
+        with gr.Row(elem_classes="tp-chat-input-row"):
+            chat_input = gr.Textbox(
+                placeholder='Type your choice, e.g. "1", "recommended", "cheapest"…',
+                show_label=False, scale=5,
             )
+            chat_send_btn = gr.Button("Send →", variant="primary", scale=1)
 
-            with gr.Row():
-                plan_btn  = gr.Button("✈️  Find My Perfect Trip", variant="primary", size="lg", scale=3)
-                clear_btn = gr.Button("🗑️  Clear",                variant="secondary", size="lg", scale=1)
-            plan_status = gr.HTML()
+    # Rendering the itinerary section
+    with gr.Group(elem_classes="tp-card", visible=False) as itinerary_section:
+        gr.HTML('<div class="tp-section-title">🗺️ Step 4 — Your Travel Dashboard</div>')
+        dashboard_html = gr.HTML()
 
-        # ── Step 2 · Package Cards ──────────────────────────────────────────
-        with gr.Group(elem_classes="tp-card", visible=False) as packages_section:
-            gr.HTML('<div class="tp-section-title">🧳 Step 2 — Your Travel Packages</div>')
-            packages_html = gr.HTML()
+        gr.HTML('<div style="height:1rem;"></div>')
+        with gr.Row():
+            download_file = gr.File(label="📥 Download Itinerary (.pdf)", visible=False, scale=0)
 
-        # ── Step 2b · Chat Selection ────────────────────────────────────────
-        with gr.Group(elem_classes="tp-card", visible=False) as chat_section:
-            gr.HTML('<div class="tp-section-title">💬 Step 3 — Choose Your Package</div>')
-            chatbot = gr.Chatbot(height=300, show_label=False)
-            with gr.Row(elem_classes="tp-chat-input-row"):
-                chat_input = gr.Textbox(
-                    placeholder='Type your choice, e.g. "1", "recommended", "cheapest"…',
-                    show_label=False, scale=5,
-                )
-                chat_send_btn = gr.Button("Send →", variant="primary", scale=1)
+        gr.HTML('<div style="height:1rem;"></div>')
+        gr.HTML('<div class="tp-section-title">📧 Step 5 — Get Your Itinerary by Email</div>')
+        with gr.Row():
+            email_btn      = gr.Button("📧  Generate Email Preview", variant="secondary", scale=0)
+            send_email_btn = gr.Button("✉️  Send to My Email",        variant="primary",   scale=0)
+        email_html  = gr.HTML()
+        send_status = gr.HTML()
 
-        # ── Step 3 · Itinerary ──────────────────────────────────────────────
-        with gr.Group(elem_classes="tp-card", visible=False) as itinerary_section:
-            gr.HTML('<div class="tp-section-title">🗺️ Step 4 — Your Travel Dashboard</div>')
-            dashboard_html = gr.HTML()
+    # Rendering My Trips, updated after the itinerary is saved
+    with gr.Group(elem_classes="tp-card", visible=False) as my_trips_section:
+        gr.HTML('<div class="tp-section-title">🗂️ My Trips</div>')
+        my_trips_html = gr.HTML()
 
-            gr.HTML('<div style="height:1rem;"></div>')
-            with gr.Row():
-                download_file = gr.File(label="📥 Download Itinerary (.pdf)", visible=False, scale=0)
 
-            gr.HTML('<div style="height:1rem;"></div>')
-            gr.HTML('<div class="tp-section-title">📧 Step 5 — Get Your Itinerary by Email</div>')
-            with gr.Row():
-                email_btn      = gr.Button("📧  Generate Email Preview", variant="secondary", scale=0)
-                send_email_btn = gr.Button("✉️  Send to My Email",        variant="primary",   scale=0)
-            email_html  = gr.HTML()
-            send_status = gr.HTML()
-
-        # ── My Trips (inline in planner, updated after itinerary saved) ────
-        with gr.Group(elem_classes="tp-card", visible=False) as my_trips_section:
-            gr.HTML('<div class="tp-section-title">🗂️ My Trips</div>')
-            my_trips_html = gr.HTML()
-
-    # ══════════════════════════════════════════════════════════════════════════
-    #  Event wiring
-    # ══════════════════════════════════════════════════════════════════════════
-
-    # Dashboard: load trips when email changes
+    # Loading trips when the email changes
     dash_email_in.change(
         fn=lambda email: (
             load_user_trips(email.strip().lower()),
@@ -1669,7 +1661,7 @@ with gr.Blocks(title="Tripopotamus - AI Travel Planner") as demo:
         outputs=[dash_trips_html, dash_trips_section],
     )
 
-    # Go to planner: save user identity, swap pages, show chip
+    # Saving user identity, showing planner sections, and hiding the dashboard
     def _go_to_planner(name, email):
         chip = ""
         if name or email:
@@ -1677,36 +1669,49 @@ with gr.Blocks(title="Tripopotamus - AI Travel Planner") as demo:
             chip = f'<div class="tp-user-chip">👤 {label}</div>'
         return (
             {"name": name.strip(), "email": email.strip()},
-            gr.update(visible=False),   # hide dashboard
-            gr.update(visible=True),    # show planner
+            gr.update(visible=False),  # dash_header
+            gr.update(visible=False),  # dash_profile_card
+            gr.update(visible=False),  # dash_trips_section
+            gr.update(visible=True),   # planner_nav_row
+            gr.update(visible=True),   # planner_form_card
             chip,
         )
 
     go_planner_btn.click(
         fn=_go_to_planner,
         inputs=[dash_name_in, dash_email_in],
-        outputs=[user_state, dashboard_page, planner_page, planner_user_chip],
+        outputs=[user_state, dash_header, dash_profile_card, dash_trips_section,
+                 planner_nav_row, planner_form_card, planner_user_chip],
     )
 
-    # Back to dashboard: swap pages, refresh trips
+    # Hiding planner sections and showing the dashboard
     def _go_to_dashboard(us):
         email = (us or {}).get("email", "").strip().lower()
         trips_html = load_user_trips(email) if email else ""
         show_trips = bool(email)
         return (
-            gr.update(visible=True),    # show dashboard
-            gr.update(visible=False),   # hide planner
+            gr.update(visible=True),         # dash_header
+            gr.update(visible=True),         # dash_profile_card
+            gr.update(visible=show_trips),   # dash_trips_section
+            gr.update(visible=False),        # planner_nav_row
+            gr.update(visible=False),        # planner_form_card
+            gr.update(visible=False),        # packages_section
+            gr.update(visible=False),        # chat_section
+            gr.update(visible=False),        # itinerary_section
+            gr.update(visible=False),        # my_trips_section
             trips_html,
-            gr.update(visible=show_trips),
         )
 
     back_btn.click(
         fn=_go_to_dashboard,
         inputs=[user_state],
-        outputs=[dashboard_page, planner_page, dash_trips_html, dash_trips_section],
+        outputs=[dash_header, dash_profile_card, dash_trips_section,
+                 planner_nav_row, planner_form_card,
+                 packages_section, chat_section, itinerary_section, my_trips_section,
+                 dash_trips_html],
     )
 
-    # Plan button
+    # Will be wiring the plan button
     plan_btn.click(
         fn=run_planning_pipeline,
         inputs=[
@@ -1719,7 +1724,7 @@ with gr.Blocks(title="Tripopotamus - AI Travel Planner") as demo:
         ],
     )
 
-    # Chat
+    # Wiring chat events
     chat_send_btn.click(
         fn=chat_and_generate,
         inputs=[chat_input, chatbot, packages_data],
@@ -1732,7 +1737,7 @@ with gr.Blocks(title="Tripopotamus - AI Travel Planner") as demo:
         outputs=[chatbot, itinerary_data, dashboard_html, itinerary_section, download_file, my_trips_html],
     ).then(fn=lambda: "", outputs=[chat_input])
 
-    # Email
+    # Wiring email events
     email_btn.click(
         fn=generate_email,
         inputs=[itinerary_data, packages_data],
@@ -1745,7 +1750,7 @@ with gr.Blocks(title="Tripopotamus - AI Travel Planner") as demo:
         outputs=[send_status],
     )
 
-    # Clear (resets planner form, stays on planner page)
+    # Clearing the planner form and staying on the planner page
     clear_btn.click(
         fn=lambda: (
             "", "", default_check_in, default_check_out, 2, 3000, [],

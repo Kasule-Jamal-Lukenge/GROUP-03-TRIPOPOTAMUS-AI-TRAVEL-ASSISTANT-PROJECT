@@ -1,7 +1,7 @@
 import os
 from agents import SQLiteSession
 
-# Single database file for both conversation history and trip storage
+# Using a single database file for both conversation history and trip storage
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "tripopotamus.db")
 DB_PATH = os.path.abspath(DB_PATH)
 
