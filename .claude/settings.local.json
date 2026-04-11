@@ -1,7 +1,18 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python generate_architecture.py)"
+      "Bash(python generate_architecture.py)",
+      "WebSearch",
+      "Bash(python -c \"import inspect; from agents import Runner; print\\(inspect.signature\\(Runner.run\\)\\)\")",
+      "Bash(python -c \"import gradio; print\\(gradio.__version__\\)\")",
+      "Bash(python -c \"from agents import SQLiteSession; print\\('SQLiteSession OK:', SQLiteSession\\)\")",
+      "Bash(python -c \"from app import demo; print\\('OK'\\)\")",
+      "Bash(python -c \"import inspect, gradio as gr; print\\(list\\(inspect.signature\\(gr.Chatbot.__init__\\).parameters.keys\\(\\)\\)\\)\")",
+      "Bash(python -c \"import fpdf; print\\('fpdf', fpdf.__version__\\)\")",
+      "Bash(python -c \"import reportlab; print\\('reportlab', reportlab.__version__\\)\")",
+      "Bash(pip install:*)",
+      "Bash(python -c \"from fpdf import FPDF; print\\('fpdf2 OK'\\)\")",
+      "Bash(pip show:*)"
     ]
   }
 }

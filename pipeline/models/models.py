@@ -11,7 +11,7 @@ class FlightRecommendation:
     arrival_time: str
     price_per_person: float
     duration_hours: float
-    category: str  # "cheap" | "medium" | "luxury"
+    category: str  
 
 
 @dataclass
@@ -20,7 +20,7 @@ class HotelRecommendation:
     description: str
     price_per_night: float
     location: str
-    category: str  # "cheap" | "medium" | "luxury"
+    category: str  
 
 
 @dataclass
@@ -29,7 +29,7 @@ class ActivityRecommendation:
     description: str
     price: float
     duration_hours: float
-    category: str  # "cheap" | "medium" | "luxury"
+    category: str  
 
 
 @dataclass
@@ -37,18 +37,20 @@ class TransportRecommendation:
     transport_type: str
     description: str
     price_per_day: float
-    category: str  # "cheap" | "medium" | "luxury"
+    category: str  
 
 
 @dataclass
 class TravelPackage:
-    tier: str                           # "cheap" | "medium" | "luxury"
+    tier: str
     hotel: HotelRecommendation
     activities: List[ActivityRecommendation]
     total_cost: float
     within_budget: bool
     flight: Optional[FlightRecommendation] = None
     transport: Optional[TransportRecommendation] = None
+    preference_score: float = 0.0   # 0–100 score based on user preferences
+    package_label: str = ""         # "cheapest" | "medium" | "luxury" | "recommended"
 
 
 @dataclass

@@ -14,10 +14,10 @@ def create_activities_agent(destination: str, days: int) -> Agent:
             - medium   : moderately priced experiences (guided tours, entry fees)
             - luxury   : premium or exclusive experiences
 
-            For each tier, provide at least 3 activities with:
-            - activity_name  : name of the activity
+            For each tier, provide at least 3 real activities with:
+            - activity_name  : real name of the activity or attraction
             - description    : brief description (1–2 sentences)
-            - price          : cost per person in USD (0 if free)
+            - price          : real cost per person in USD (0 if free)
             - duration_hours : estimated duration in hours
             - category       : one of "cheap", "medium", "luxury"
         """,

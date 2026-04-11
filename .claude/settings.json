@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import matplotlib; print\\('ok', matplotlib.__version__\\)\")"
+    ]
+  }
+}

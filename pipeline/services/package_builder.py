@@ -18,12 +18,12 @@ def build_packages(
     num_travelers: int = 1,
 ) -> Tuple[List[TravelPackage], List[TravelPackage]]:
     """
-    Assemble one package per tier (cheap / medium / luxury).
-    Each package pairs the best-value hotel, top 3 activities, a flight, and
-    a transport option from the same tier, then classifies it as within or
-    over the total_budget.
+        Assemble one package per tier (cheap / medium / luxury).
+        Each package pairs the best-value hotel, top 3 activities, a flight, and
+        a transport option from the same tier, then classifies it as within or
+        over the total_budget.
 
-    Returns (within_budget_packages, over_budget_packages).
+        Returns (within_budget_packages, over_budget_packages).
     """
     tiers = ["cheap", "medium", "luxury"]
     within_budget: List[TravelPackage] = []
